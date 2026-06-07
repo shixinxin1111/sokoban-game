@@ -65,20 +65,38 @@ export function createSoundController() {
     },
     playPush() {
       play({
-        frequency: 92,
-        duration: 0.12,
-        type: "sawtooth",
-        volume: 0.04,
-        slideTo: 58,
+        frequency: 150,
+        duration: 0.055,
+        type: "triangle",
+        volume: 0.045,
+        slideTo: 95,
       });
+    },
+    playPushOnTarget() {
+      play({
+        frequency: 262,
+        duration: 0.08,
+        type: "triangle",
+        volume: 0.045,
+        slideTo: 330,
+      });
+      window.setTimeout(() => {
+        play({
+          frequency: 392,
+          duration: 0.08,
+          type: "sine",
+          volume: 0.038,
+          slideTo: 440,
+        });
+      }, 65);
     },
     playBlocked() {
       play({
-        frequency: 70,
-        duration: 0.08,
-        type: "square",
-        volume: 0.035,
-        slideTo: 52,
+        frequency: 58,
+        duration: 0.075,
+        type: "sine",
+        volume: 0.044,
+        slideTo: 44,
       });
     },
     playWin() {

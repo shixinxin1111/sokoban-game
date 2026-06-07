@@ -15,6 +15,7 @@ export type MoveResult = {
   state: GameState;
   moved: boolean;
   pushed: boolean;
+  pushedOnTarget: boolean;
   blocked: boolean;
   completed: boolean;
 };

@@ -65,7 +65,9 @@ export function App() {
         soundController.playBlocked();
       }
 
-      if (result.pushed && soundEnabled) {
+      if (result.pushedOnTarget && soundEnabled) {
+        soundController.playPushOnTarget();
+      } else if (result.pushed && soundEnabled) {
         soundController.playPush();
       } else if (result.moved && soundEnabled) {
         soundController.playMove();

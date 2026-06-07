@@ -29,6 +29,10 @@ function findBoxIndex(boxes: Position[], position: Position) {
   return boxes.findIndex((box) => samePosition(box, position));
 }
 
+function isTarget(level: ParsedLevel, position: Position) {
+  return level.targets.some((target) => samePosition(target, position));
+}
+
 function canStandOn(level: ParsedLevel, boxes: Position[], position: Position) {
   const cell = getCell(level, position);
 
@@ -67,6 +71,7 @@ export function movePlayer(state: GameState, direction: Direction): MoveResult {
       state,
       moved: false,
       pushed: false,
+      pushedOnTarget: false,
       blocked: false,
       completed: true,
     };
@@ -81,6 +86,7 @@ export function movePlayer(state: GameState, direction: Direction): MoveResult {
         state,
         moved: false,
         pushed: false,
+        pushedOnTarget: false,
         blocked: true,
         completed: false,
       };
@@ -96,6 +102,7 @@ export function movePlayer(state: GameState, direction: Direction): MoveResult {
       state: nextState,
       moved: true,
       pushed: false,
+      pushedOnTarget: false,
       blocked: false,
       completed: nextState.completed,
     };
@@ -108,6 +115,7 @@ export function movePlayer(state: GameState, direction: Direction): MoveResult {
       state,
       moved: false,
       pushed: false,
+      pushedOnTarget: false,
       blocked: true,
       completed: false,
     };
@@ -125,6 +133,9 @@ export function movePlayer(state: GameState, direction: Direction): MoveResult {
     completed: false,
   };
   const completed = isCompleted(nextState);
+  const pushedOnTarget =
+    !isTarget(state.level, state.boxes[boxIndex]) &&
+    isTarget(state.level, boxTarget);
 
   return {
     state: {
@@ -133,6 +144,7 @@ export function movePlayer(state: GameState, direction: Direction): MoveResult {
     },
     moved: true,
     pushed: true,
+    pushedOnTarget,
     blocked: false,
     completed,
   };
