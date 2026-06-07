@@ -5,7 +5,7 @@ import path from "node:path";
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const rendererUrl = process.env.VITE_DEV_SERVER_URL ?? "http://127.0.0.1:5173";
 const rendererPath = path.join(currentDir, "../renderer/index.html");
-const preloadPath = path.join(currentDir, "preload.js");
+const preloadPath = path.join(currentDir, "preload.cjs");
 
 const normalWindowSize = {
   width: 1180,
