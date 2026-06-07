@@ -221,6 +221,9 @@ export function App() {
                 <button type="button" onClick={handleRestart}>
                   重新开始
                 </button>
+                <button type="button" onClick={() => setPage("level-select")}>
+                  选择关卡
+                </button>
                 <button
                   type="button"
                   onClick={() => setSoundEnabled((enabled) => !enabled)}
