@@ -1,16 +1,17 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const currentDir = path.dirname(fileURLToPath(import.meta.url));
 const rendererUrl = process.env.VITE_DEV_SERVER_URL ?? "http://127.0.0.1:5173";
 const rendererPath = path.join(currentDir, "../renderer/index.html");
+const preloadPath = path.join(currentDir, "preload.js");
 
 const normalWindowSize = {
-  width: 1000,
-  height: 720,
-  minWidth: 850,
-  minHeight: 520,
+  width: 1180,
+  height: 820,
+  minWidth: 1120,
+  minHeight: 760,
 };
 
 const visibleWindowBackground = "#f4f1ea";
@@ -27,6 +28,7 @@ function createMainWindow() {
     transparent: false,
     backgroundColor: visibleWindowBackground,
     webPreferences: {
+      preload: preloadPath,
       contextIsolation: true,
       nodeIntegration: false,
       sandbox: true,
@@ -56,6 +58,10 @@ app.whenReady().then(() => {
 
     mainWindow?.show();
   });
+});
+
+ipcMain.on("app:quit", () => {
+  app.quit();
 });
 
 app.on("window-all-closed", () => {

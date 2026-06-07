@@ -1,0 +1,75 @@
+.board {
+  display: grid;
+  grid-template-columns: repeat(var(--board-width), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--board-height), minmax(0, 1fr));
+  width: min(100%, var(--board-render-width));
+  aspect-ratio: var(--board-width) / var(--board-height);
+  padding: clamp(8px, 1.4vw, 16px);
+  border: 10px solid var(--board-border);
+  border-radius: 20px;
+  background:
+    linear-gradient(135deg, rgba(255, 218, 137, 0.13), transparent 36%),
+    var(--panel-bg-strong);
+  box-shadow:
+    inset 0 0 0 2px rgba(255, 218, 137, 0.16),
+    var(--shadow-heavy);
+}
+
+.cell {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(49, 28, 17, 0.36);
+  background: var(--floor-bg);
+}
+
+.floor::after {
+  position: absolute;
+  inset: 12%;
+  border: 1px solid rgba(255, 226, 166, 0.08);
+  content: "";
+}
+
+.wall {
+  z-index: 1;
+  box-shadow:
+    inset 0 6px 10px rgba(255, 205, 132, 0.08),
+    inset 0 -10px 18px rgba(0, 0, 0, 0.28);
+}
+
+.targetCell {
+  box-shadow: inset 0 0 18px rgba(219, 159, 71, 0.18);
+}
+
+.terrain,
+.piece,
+.player {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  user-select: none;
+  pointer-events: none;
+}
+
+.terrain {
+  object-fit: cover;
+}
+
+.piece {
+  z-index: 2;
+  object-fit: contain;
+}
+
+.player {
+  z-index: 3;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 4px rgba(0, 0, 0, 0.28));
+}
+
+@media (max-height: 660px) {
+  .board {
+    padding: 8px;
+    border-width: 8px;
+  }
+}

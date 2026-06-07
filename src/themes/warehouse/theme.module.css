@@ -1,0 +1,19 @@
+.warehouseTheme {
+  --page-bg: #20130d;
+  --page-bg-deep: #150d09;
+  --panel-bg: rgba(74, 45, 30, 0.86);
+  --panel-bg-strong: rgba(44, 27, 19, 0.94);
+  --panel-border: #8f5b36;
+  --paper: #ead6aa;
+  --paper-muted: #c6aa78;
+  --ink: #2b1a12;
+  --text: #f3dfb5;
+  --text-muted: #d1ad76;
+  --accent: #d79c42;
+  --accent-strong: #f0bb58;
+  --danger: #b75a3c;
+  --board-border: #6a422a;
+  --floor-bg: #8d6a46;
+  --shadow-heavy: 0 24px 60px rgba(0, 0, 0, 0.46);
+  --shadow-soft: 0 12px 28px rgba(0, 0, 0, 0.25);
+}

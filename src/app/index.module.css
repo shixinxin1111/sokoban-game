@@ -1,12 +1,270 @@
 .page {
+  --game-page-padding: clamp(10px, 1.5vw, 16px);
+  --game-column-gap: 16px;
+  --game-stage-height: 620px;
+  --game-board-column-width: 800px;
+  --game-side-panel-width: 270px;
+
+  position: relative;
   display: grid;
   min-height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--game-page-padding);
+  place-items: center;
+  color: var(--text);
+  background:
+    radial-gradient(
+      circle at 18% 14%,
+      rgba(215, 156, 66, 0.28),
+      transparent 26%
+    ),
+    radial-gradient(
+      circle at 80% 86%,
+      rgba(111, 52, 38, 0.36),
+      transparent 30%
+    ),
+    linear-gradient(135deg, var(--page-bg), var(--page-bg-deep));
+}
+
+.page::before {
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 226, 166, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 226, 166, 0.035) 1px, transparent 1px);
+  background-size: 28px 28px;
+  content: "";
+  pointer-events: none;
+  mask-image: radial-gradient(circle, black 30%, transparent 82%);
+}
+
+.gameShell {
+  position: relative;
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.gameLayout {
+  display: grid;
+  grid-template-columns: var(--game-board-column-width) var(
+      --game-side-panel-width
+    );
+  align-items: stretch;
+  gap: var(--game-column-gap);
+  width: auto;
+  height: var(--game-stage-height);
+  min-width: 0;
+  min-height: 0;
+}
+
+.boardColumn {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  width: var(--game-board-column-width);
+  height: var(--game-stage-height);
+  min-height: 0;
+  justify-items: center;
   place-items: center;
 }
 
-.page h1 {
+.sidePanel {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  min-width: 0;
+  width: var(--game-side-panel-width);
+  height: var(--game-stage-height);
+  min-height: 0;
+  padding: 16px;
+  border: 1px solid rgba(231, 184, 95, 0.24);
+  border-radius: 18px;
+  background: var(--panel-bg);
+  box-shadow: var(--shadow-soft);
+}
+
+.eyebrow {
+  margin: 0 0 4px;
+  color: var(--accent);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+}
+
+.levelTitle {
   margin: 0;
-  font-size: 48px;
+  color: var(--text);
+  font-family: "Rockwell", "Songti SC", serif;
+  font-size: 26px;
+  line-height: 1.12;
+}
+
+.levelIntro {
+  margin: 6px 0 0;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.toolbar,
+.winActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.toolbar {
+  display: grid;
+}
+
+.toolbar button,
+.winActions button {
+  border: 1px solid rgba(231, 184, 95, 0.38);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(255, 218, 132, 0.12), transparent 48%),
+    rgba(32, 19, 13, 0.7);
+  color: var(--text);
+}
+
+.toolbar button {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  font-size: 14px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.stats span {
+  padding: 8px 10px;
+  border: 1px solid rgba(231, 184, 95, 0.26);
+  border-radius: 12px;
+  background: rgba(32, 19, 13, 0.58);
+  color: var(--paper);
+  font-size: 14px;
   font-weight: 700;
-  letter-spacing: -0.04em;
+}
+
+.helpText {
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(231, 184, 95, 0.18);
+  border-radius: 12px;
+  background: rgba(32, 19, 13, 0.36);
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.winOverlay {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  border-radius: 28px;
+  background:
+    radial-gradient(
+      circle at 50% 42%,
+      rgba(215, 156, 66, 0.18),
+      transparent 34%
+    ),
+    rgba(16, 9, 6, 0.72);
+  backdrop-filter: blur(5px);
+}
+
+.winDialog {
+  display: grid;
+  justify-items: center;
+  width: min(560px, 92vw);
+  gap: 14px;
+  padding: clamp(24px, 5vw, 42px);
+  border: 1px solid rgba(240, 187, 88, 0.56);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 50% 0, rgba(240, 187, 88, 0.28), transparent 48%),
+    linear-gradient(145deg, rgba(83, 49, 31, 0.97), rgba(32, 19, 13, 0.98));
+  box-shadow:
+    0 28px 80px rgba(0, 0, 0, 0.56),
+    inset 0 0 0 1px rgba(255, 226, 166, 0.12);
+  text-align: center;
+}
+
+.winDialog h2 {
+  margin: 0;
+  color: var(--text);
+  font-family: "Rockwell", "Songti SC", serif;
+  font-size: clamp(42px, 7vw, 72px);
+  line-height: 0.95;
+  text-shadow: 0 6px 0 rgba(35, 20, 12, 0.66);
+}
+
+.winEyebrow {
+  margin: 0;
+  color: var(--accent-strong);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+}
+
+.winMessage,
+.winProgress {
+  margin: 0;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.winStats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 12px;
+  width: min(340px, 100%);
+  margin: 4px 0;
+}
+
+.winStats span {
+  display: grid;
+  gap: 4px;
+  padding: 14px;
+  border: 1px solid rgba(231, 184, 95, 0.3);
+  border-radius: 18px;
+  background: rgba(32, 19, 13, 0.58);
+  color: var(--paper-muted);
+}
+
+.winStats strong {
+  color: var(--accent-strong);
+  font-family: Georgia, serif;
+  font-size: 32px;
+  line-height: 1;
+}
+
+@media (max-width: 1040px) {
+  .gameHeader {
+    display: none;
+  }
+
+  .gameLayout {
+    grid-template-columns: 1fr;
+    height: auto;
+    width: min(100%, var(--game-side-panel-width));
+  }
+
+  .sidePanel {
+    grid-row: 1;
+    width: 100%;
+    height: auto;
+  }
+
+  .toolbar,
+  .stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
