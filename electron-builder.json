@@ -1,0 +1,22 @@
+{
+  "appId": "com.sokoban-game.desktop",
+  "productName": "Sokoban Game",
+  "asar": true,
+  "directories": {
+    "output": "release"
+  },
+  "files": ["dist/**/*", "package.json"],
+  "mac": {
+    "category": "public.app-category.games",
+    "icon": "build/icon.icns",
+    "target": [
+      {
+        "target": "dmg",
+        "arch": ["arm64", "x64"]
+      }
+    ]
+  },
+  "dmg": {
+    "artifactName": "${productName}-${version}-${arch}.${ext}"
+  }
+}

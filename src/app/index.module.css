@@ -1,0 +1,12 @@
+.page {
+  display: grid;
+  min-height: 100%;
+  place-items: center;
+}
+
+.page h1 {
+  margin: 0;
+  font-size: 48px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
