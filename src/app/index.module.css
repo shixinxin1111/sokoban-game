@@ -137,6 +137,11 @@
   font-size: 14px;
 }
 
+.toolbar button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
 .stats {
   display: grid;
   grid-template-columns: 1fr;

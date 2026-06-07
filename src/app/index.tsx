@@ -30,6 +30,7 @@ export function App() {
   const [gameState, setGameState] = useState<GameState>(() =>
     createGameState(getLevelById(progressLevelId) ?? levels[0]),
   );
+  const [moveHistory, setMoveHistory] = useState<GameState[]>([]);
   const [soundEnabled, setSoundEnabled] = useState(true);
   const currentLevel = getLevelById(currentLevelId) ?? levels[0];
   const progressLevel = getLevelById(progressLevelId) ?? levels[0];
@@ -42,6 +43,7 @@ export function App() {
 
     setCurrentLevelId(level.id);
     setGameState(createGameState(level));
+    setMoveHistory([]);
     setPage("playing");
 
     if (shouldSaveProgress) {
@@ -84,13 +86,29 @@ export function App() {
         }
       }
 
+      if (result.moved) {
+        setMoveHistory((history) => [...history, gameState]);
+      }
+
       setGameState(result.state);
     },
     [gameState, levels, soundController, soundEnabled],
   );
 
+  function handleUndo() {
+    const previousState = moveHistory.at(-1);
+
+    if (!previousState || gameState.completed) {
+      return;
+    }
+
+    setGameState(previousState);
+    setMoveHistory((history) => history.slice(0, -1));
+  }
+
   function handleRestart() {
     setGameState(createGameState(currentLevel));
+    setMoveHistory([]);
   }
 
   function handleQuit() {
@@ -219,6 +237,13 @@ export function App() {
               <div className={styles.toolbar}>
                 <button type="button" onClick={() => setPage("home")}>
                   返回主页
+                </button>
+                <button
+                  type="button"
+                  disabled={moveHistory.length === 0 || gameState.completed}
+                  onClick={handleUndo}
+                >
+                  返回上一步
                 </button>
                 <button type="button" onClick={handleRestart}>
                   重新开始
